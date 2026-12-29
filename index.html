@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Online Student Course Registration Portal" />
+  <title>Online Registration Portal</title>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <div class="portal-shell">
+      <!-- ==================== SIDEBAR (Deep Emerald) ==================== -->
+      <aside class="portal-sidebar" aria-label="Admissions Portal Overview">
+        <div class="sidebar-top">
+          <!-- Champagne Gold Logo -->
+          <div class="sidebar-logo">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">Aurelia Academy</span>
+              <span class="logo-subtitle">Admissions 2026</span>
+            </div>
+          </div>
+
+          <hr class="gold-divider" />
+
+          <h2 class="sidebar-heading">Online Registration Portal</h2>
+          <p class="sidebar-copy">
+            Submit your personal and academic details in three simple steps to receive an instant printable application receipt.
+          </p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <hr class="gold-divider" />
+          <ul class="sidebar-checklist">
+            <li>
+              <span class="check-dot" aria-hidden="true"></span>
+              <span>Valid email &amp; active phone number</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true"></span>
+              <span>Passport photo (JPG or PNG, max 2 MB)</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true"></span>
+              <span>Instant verified Application ID</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ==================== WHITE FORM PANEL ==================== -->
+      <section class="form-panel" aria-labelledby="app-title">
+        <!-- Panel Header (hidden during print) -->
+        <header class="card-header">
+          <h1 id="app-title">Student Registration</h1>
+          <p class="subtitle">Complete the three guided steps below to submit your official application.</p>
+          <hr class="panel-divider" />
+        </header>
+
+        <!-- Multi-Step Progress Bar -->
+        <nav id="progress-header" class="progress-wrapper" aria-label="Registration steps">
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <ol class="step-indicators">
+            <li class="step-item active" data-step="1" aria-current="step">
+              <button type="button" class="step-trigger" data-target-step="1">
+                <span class="step-circle">
+                  <span class="step-num">1</span>
+                  <svg class="step-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="step-label">Personal</span>
+              </button>
+            </li>
+            <li class="step-item" data-step="2">
+              <button type="button" class="step-trigger" data-target-step="2">
+                <span class="step-circle">
+                  <span class="step-num">2</span>
+                  <svg class="step-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="step-label">Academic</span>
+              </button>
+            </li>
+            <li class="step-item" data-step="3">
+              <button type="button" class="step-trigger" data-target-step="3">
+                <span class="step-circle">
+                  <span class="step-num">3</span>
+                  <svg class="step-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="step-label">Review</span>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Server / Form-Level Error Alert -->
+        <div id="form-alert" class="alert-banner" role="alert" aria-live="assertive" hidden></div>
+
+        <!-- Multi-Step Registration Form -->
+        <form id="registration-form" enctype="multipart/form-data" novalidate>
+          <!-- ==================== STEP 1: PERSONAL ==================== -->
+          <div class="form-step active" data-step="1">
+            <div class="step-title-row">
+              <span class="step-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="step-heading">Personal Information</h2>
+                <p class="step-subheading">Enter your contact details and residential address.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <!-- Full Name -->
+              <div class="form-group floating-group">
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="floating-input"
+                  placeholder=" "
+                  autocomplete="name"
+                  required
+                />
+                <label for="fullName" class="floating-label">Full Name *</label>
+                <span class="error-message" id="fullName-error" role="alert"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group floating-group">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="floating-input"
+                  placeholder=" "
+                  autocomplete="email"
+                  required
+                />
+                <label for="email" class="floating-label">Email Address *</label>
+                <span class="error-message" id="email-error" role="alert"></span>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group floating-group">
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="floating-input"
+                  placeholder=" "
+                  autocomplete="tel"
+                  required
+                />
+                <label for="phone" class="floating-label">Phone Number *</label>
+                <span class="error-message" id="phone-error" role="alert"></span>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="form-group floating-group always-float">
+                <input
+                  type="date"
+                  id="dob"
+                  name="dob"
+                  class="floating-input"
+                  required
+                />
+                <label for="dob" class="floating-label">Date of Birth *</label>
+                <span class="error-message" id="dob-error" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Gender (Radio Buttons) -->
+            <fieldset class="form-group option-fieldset">
+              <legend class="group-label">Gender *</legend>
+              <div class="radio-group" id="gender-group">
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Male" required />
+                  <span>Male</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Female" />
+                  <span>Female</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Other" />
+                  <span>Other</span>
+                </label>
+              </div>
+              <span class="error-message" id="gender-error" role="alert"></span>
+            </fieldset>
+
+            <!-- Address -->
+            <div class="form-group floating-group">
+              <textarea
+                id="address"
+                name="address"
+                class="floating-input floating-textarea"
+                rows="3"
+                placeholder=" "
+                autocomplete="street-address"
+                required
+              ></textarea>
+              <label for="address" class="floating-label">Residential Address *</label>
+              <span class="error-message" id="address-error" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 2: ACADEMIC ==================== -->
+          <div class="form-step" data-step="2">
+            <div class="step-title-row">
+              <span class="step-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="step-heading">Academic &amp; Profile Details</h2>
+                <p class="step-subheading">Choose your program, highlight skills, and upload your photo.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <!-- Course Dropdown -->
+              <div class="form-group floating-group">
+                <select id="course" name="course" class="floating-input floating-select" required>
+                  <option value="" selected disabled hidden></option>
+                  <option value="B.Tech in Computer Science">B.Tech in Computer Science</option>
+                  <option value="B.Sc. in Data Science & AI">B.Sc. in Data Science &amp; AI</option>
+                  <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+                  <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+                  <option value="MBA in Technology Management">MBA in Technology Management</option>
+                  <option value="B.Des in UI/UX Design">B.Des in UI/UX Design</option>
+                </select>
+                <label for="course" class="floating-label">Preferred Course *</label>
+                <span class="error-message" id="course-error" role="alert"></span>
+              </div>
+
+              <!-- Qualification -->
+              <div class="form-group floating-group">
+                <input
+                  type="text"
+                  id="qualification"
+                  name="qualification"
+                  class="floating-input"
+                  placeholder=" "
+                  required
+                />
+                <label for="qualification" class="floating-label">Highest Qualification (e.g., 12th / B.Sc.) *</label>
+                <span class="error-message" id="qualification-error" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Skills (Checkboxes) -->
+            <fieldset class="form-group option-fieldset">
+              <legend class="group-label">Technical &amp; Core Skills * <span class="hint-text">(Select at least one)</span></legend>
+              <div class="checkbox-group" id="skills-group">
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="HTML & CSS" />
+                  <span>HTML &amp; CSS</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="JavaScript" />
+                  <span>JavaScript</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Python" />
+                  <span>Python</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Java" />
+                  <span>Java</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="PHP" />
+                  <span>PHP</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="SQL" />
+                  <span>SQL</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="UI/UX Design" />
+                  <span>UI/UX Design</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Communication" />
+                  <span>Communication</span>
+                </label>
+              </div>
+              <span class="error-message" id="skills-error" role="alert"></span>
+            </fieldset>
+
+            <!-- Photo Upload -->
+            <div class="form-group">
+              <label for="photo" class="group-label">Passport-Size Photo * <span class="hint-text">(JPG or PNG, max 2 MB)</span></label>
+              <div class="upload-box" id="upload-box">
+                <input
+                  type="file"
+                  id="photo"
+                  name="photo"
+                  class="file-input"
+                  accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                  required
+                />
+                <div class="upload-placeholder" id="upload-placeholder">
+                  <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <p class="upload-title">Drag &amp; drop or click to upload photo</p>
+                  <p class="upload-meta">Accepted formats: JPG, PNG &bull; Max size: 2 MB</p>
+                </div>
+                <div class="upload-preview" id="upload-preview" hidden>
+                  <img id="photo-preview-img" src="" alt="Uploaded applicant preview" />
+                  <div class="upload-file-details">
+                    <span class="file-ready-pill">Photo Ready</span>
+                    <p id="photo-file-name" class="file-name"></p>
+                    <p id="photo-file-size" class="file-size"></p>
+                    <span class="change-photo-text">Click or drop another image to replace</span>
+                  </div>
+                </div>
+              </div>
+              <span class="error-message" id="photo-error" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 3: REVIEW ==================== -->
+          <div class="form-step" data-step="3">
+            <div class="step-title-row">
+              <span class="step-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="step-heading">Review &amp; Confirm</h2>
+                <p class="step-subheading">Double-check your details before generating your application receipt.</p>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-section">
+                <div class="review-section-header">
+                  <h3>Personal Details</h3>
+                  <button type="button" class="edit-link" data-goto-step="1">Edit</button>
+                </div>
+                <dl class="review-grid">
+                  <div><dt>Full Name</dt><dd id="rev-fullName">-</dd></div>
+                  <div><dt>Email</dt><dd id="rev-email">-</dd></div>
+                  <div><dt>Phone</dt><dd id="rev-phone">-</dd></div>
+                  <div><dt>Date of Birth</dt><dd id="rev-dob">-</dd></div>
+                  <div><dt>Gender</dt><dd id="rev-gender">-</dd></div>
+                  <div class="full-span"><dt>Address</dt><dd id="rev-address">-</dd></div>
+                </dl>
+              </div>
+
+              <div class="review-section">
+                <div class="review-section-header">
+                  <h3>Academic &amp; Photo</h3>
+                  <button type="button" class="edit-link" data-goto-step="2">Edit</button>
+                </div>
+                <div class="review-academic-layout">
+                  <dl class="review-grid">
+                    <div><dt>Course</dt><dd id="rev-course">-</dd></div>
+                    <div><dt>Qualification</dt><dd id="rev-qualification">-</dd></div>
+                    <div class="full-span"><dt>Skills</dt><dd id="rev-skills" class="skills-badges">-</dd></div>
+                  </dl>
+                  <div class="review-photo-box">
+                    <img id="rev-photo" src="" alt="Applicant photo preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms & Conditions Checkbox -->
+            <div class="form-group terms-group">
+              <label class="terms-label" for="terms">
+                <input type="checkbox" id="terms" name="terms" value="1" required />
+                <span>
+                  I confirm that all information provided above is accurate and agree to the
+                  <strong>Terms &amp; Conditions</strong>.
+                </span>
+              </label>
+              <span class="error-message" id="terms-error" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Form Action Buttons -->
+          <div class="form-actions">
+            <button type="reset" id="reset-btn" class="btn btn-ghost">Reset</button>
+            <div class="nav-buttons">
+              <button type="button" id="prev-btn" class="btn btn-secondary" hidden>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+                <span>Previous</span>
+              </button>
+              <button type="button" id="next-btn" class="btn btn-primary">
+                <span>Next Step</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+              <button type="submit" id="submit-btn" class="btn btn-primary" hidden>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-text">Submit Application</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- ==================== APPLICATION SUMMARY (POST-SUBMIT) ==================== -->
+        <section id="summary-section" class="summary-section" aria-live="polite" hidden>
+          <!-- Animated Success Checkmark Banner -->
+          <div class="success-banner">
+            <div class="success-icon-wrap" aria-hidden="true">
+              <svg class="checkmark-svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" />
+                <path class="checkmark-check" fill="none" d="M14 27l7.5 7.5L38 18" />
+              </svg>
+            </div>
+            <h2>Application Submitted!</h2>
+            <p>Your registration has been verified and an official summary has been generated.</p>
+          </div>
+
+          <!-- Printable Summary Card -->
+          <article id="summary-card" class="summary-card">
+            <header class="summary-card-header">
+              <div>
+                <p class="summary-org">Aurelia Academy &bull; Official Application Receipt</p>
+                <h3>Application Summary</h3>
+              </div>
+              <div class="summary-meta">
+                <div class="meta-pill">
+                  <span>Application ID</span>
+                  <strong id="summary-app-id">-</strong>
+                </div>
+                <div class="meta-pill">
+                  <span>Submitted On</span>
+                  <strong id="summary-date">-</strong>
+                </div>
+              </div>
+            </header>
+
+            <div class="summary-profile">
+              <img id="summary-photo" class="summary-photo" src="" alt="Registered applicant photo" />
+              <div class="summary-headline">
+                <span class="verified-chip">Verified Submission</span>
+                <h4 id="sum-fullName">-</h4>
+                <p id="sum-course" class="summary-course">-</p>
+                <p class="summary-qual">Qualification: <strong id="sum-qualification">-</strong></p>
+              </div>
+            </div>
+
+            <dl class="summary-details-grid">
+              <div class="detail-item">
+                <dt>Email Address</dt>
+                <dd id="sum-email">-</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Phone Number</dt>
+                <dd id="sum-phone">-</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Date of Birth</dt>
+                <dd id="sum-dob">-</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Gender</dt>
+                <dd id="sum-gender">-</dd>
+              </div>
+              <div class="detail-item full-span">
+                <dt>Residential Address</dt>
+                <dd id="sum-address">-</dd>
+              </div>
+              <div class="detail-item full-span">
+                <dt>Skills</dt>
+                <dd id="sum-skills" class="skills-badges"></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Summary Action Buttons -->
+          <div class="summary-actions">
+            <button type="button" id="print-btn" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Print</span>
+            </button>
+            <button type="button" id="new-app-btn" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>New Application</span>
+            </button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- jQuery 3.7.1 CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
